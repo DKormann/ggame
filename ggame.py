@@ -1,5 +1,8 @@
 #!/usr/bin/env python3.11
 
+
+#%%
+
 from dataclasses import dataclass
 from openrouter_player import OpenRouterPlayer
 
@@ -20,7 +23,7 @@ class GameState:
 
     def fmt(self):
         ret = f"{self.finisher} has finished. Now the other player needs to end the code to win.\n" if self.finisher else ""
-        ret += f"code:\n{self.code}\n"
+        ret += f"code:\n{self.code}▌\n"
         ret += f"ERROR: {self.error}\n" if self.error else ""
         ret += f"{self.winner} has won.\n" if self.winner else""
         return ret
@@ -28,6 +31,20 @@ class GameState:
 class Player:
     def __init__(self, color:str):
         self.color = color
+        print(f"""You are playing a turn based python hacking game where "pink" plays against "blue".
+You are playing as "{color}".
+
+players take turns appending string short snippets to the code.
+The win condition is simple: make the code call win function with your color first.
+
+the code starts with just the string: "e".
+possible continuations are "=22\n" resulting in code: "e=22\n".
+
+If a player appends empty string: "" this will end the game, giving the other player one final chance to append code and then the code will be executed with exec to determine the winner.
+should the code raise a Exception this is a foul and the last player to edit will loose automatically.
+
+each appended snippet is only allowed to be 11 chars long with exception of the very last snippet.
+""")
     def play(self, gamestate: GameState)->str:
         raise NotImplementedError()
     def end(self, gamestate: GameState):
@@ -78,3 +95,5 @@ def play(blue, pink ) -> None:
             else: state.code += move[:11]
 
 play(Human, OpenRouterPlayer)
+
+# %%
