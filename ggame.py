@@ -4,6 +4,8 @@
 #%%
 
 from dataclasses import dataclass
+
+from griffe import ExprCall
 from openrouter_player import OpenRouterPlayer
 
 @dataclass
@@ -50,8 +52,6 @@ each appended snippet is only allowed to be 11 chars long with exception of the 
     def end(self, gamestate: GameState):
         raise NotImplementedError()
 
-
-
 class Human(Player):
     def play(self, gamestate: GameState):
         print("You are: ", self.color)
@@ -61,9 +61,9 @@ class Human(Player):
         
 
 def play(blue, pink ) -> None:
+
     state = GameState()
     providers : dict[str, Player] = {"blue":blue('blue'), "pink":pink('pink')}
-
 
     def win(color: str) -> None:
         if state.winner != "": return
@@ -78,7 +78,6 @@ def play(blue, pink ) -> None:
                 return
 
             move = providers[player].play(state).replace("\\n", "\n")
-
             state.move_history = (state.move_history or []) + [Move(player, move)]
 
             if state.finisher:
@@ -96,4 +95,3 @@ def play(blue, pink ) -> None:
 
 play(Human, OpenRouterPlayer)
 
-# %%
